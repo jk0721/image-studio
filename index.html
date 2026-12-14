@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Studio</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="brand">
+            <div class="logo">IS</div>
+            <div>
+                <h1>Image Studio</h1>
+                <p>CREATE YOUR OWN DESIGN</p>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <button id="resetBtn">초기화</button>
+            <button id="saveTemplateBtn">템플릿 저장</button>
+            <button id="downloadBtn" class="primary">
+              다운로드
+</button>
+        </div>
+    </header>
+
+    <main class="workspace">
+
+        <aside class="sidebar">
+
+            <section class="panel">
+                <h2>이미지 편집</h2>
+
+                <label class="upload-area" for="imageInput">
+                    <span class="upload-icon">+</span>
+                    <strong>이미지 불러오기</strong>
+                    <small>PNG · JPEG</small>
+                </label>
+
+                <input type="file" id="imageInput"
+                       accept="image/png,image/jpeg,.png,.jpg,.jpeg"
+                       hidden>
+
+                <p id="fileName" class="hint">
+                    선택된 이미지 없음
+                </p>
+            </section>
+
+            <section class="panel">
+                <h2>화면 비율</h2>
+                <div class="ratio-buttons">
+                <button class="selected" data-ratio="1:1">
+                  1:1
+                </button>
+                <button data-ratio="4:5">
+                  4:5
+                </button>
+                <button data-ratio="9:16">
+                 9:16
+                </button>
+                </div>
+<p class="hint">제작할 이미지의 비율을 선택하세요.</p>
+            </section>
+
+            <section class="panel">
+                <h2>문구 편집</h2>
+
+                <textarea id="textInput"
+                    placeholder="문구를 입력하세요">당신의 순간을
+기록하세요.</textarea>
+
+                <div class="control">
+                    <label for="fontSize">
+                        글자 크기
+                        <span id="fontSizeValue">64px</span>
+                    </label>
+                    <input type="range" id="fontSize"
+                           min="16" max="160" value="64">
+                </div>
+
+                <div class="control">
+                    <label for="fontColor">글자 색상</label>
+                    <input type="color" id="fontColor"
+                           value="#ffffff">
+                </div>
+
+                <div class="control">
+                    <label for="positionX">
+                        가로 위치
+                        <span id="positionXValue">50%</span>
+                    </label>
+                    <input type="range" id="positionX"
+                           min="0" max="100" value="50">
+                </div>
+
+                <div class="control">
+                    <label for="positionY">
+                        세로 위치
+                        <span id="positionYValue">75%</span>
+                    </label>
+                    <input type="range" id="positionY"
+                           min="0" max="100" value="75">
+                </div>
+            </section>
+
+        </aside>
+
+        <section class="preview-area">
+            <div class="preview-header">
+                <h2>실시간 미리보기</h2>
+            <span id="resolutionText">1080 × 1080</span>
+            </div>
+
+            <div class="canvas-container">
+                <canvas id="previewCanvas"
+                        width="1080" height="1080">
+                </canvas>
+            </div>
+
+            <p class="preview-hint">
+                미리보기와 동일한 이미지가 PNG로 저장됩니다.
+            </p>
+        </section>
+
+
+        <aside class="template-sidebar">
+
+            <div class="template-header">
+            <h2>나의 템플릿</h2>
+            <span id="templateCount">0개</span>
+            </div>
+
+            <div id="templateList" class="template-list">
+
+            <div class="empty-template">
+            <div class="template-icon">▧</div>
+            <p>저장된 템플릿이 없습니다.</p>
+            <small>현재 작업을 템플릿으로 저장해 보세요.</small>
+            </div>
+
+            </div>
+
+            <div class="json-actions">
+
+            <button id="exportJSONBtn">
+                JSON 내보내기
+            </button>
+
+            <button id="importJSONBtn">
+                JSON 가져오기
+            </button>
+
+    <input
+        type="file"
+        id="jsonInput"
+        accept=".json,application/json"
+        hidden
+    >
+
+</div>
+
+</aside>
+
+
+    </main>
+
+    <footer class="status-bar">
+        <div id="statusMessage" role="status" aria-live="polite">
+            ● 편집 준비 완료
+        </div>
+        <div>로컬 이미지 편집 · 서버 전송 없음</div>
+    </footer>
+
+    <script src="js/validation.js"></script>
+    <script src="js/editor.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
